@@ -15,6 +15,48 @@ PROFILE = {
 
 PROJECTS = [
     {
+        "slug": "lbo",
+        "name": "Inditex LBO: Valuation, Debt Structure & Sponsor Returns",
+        "repo": "https://github.com/pablolopse/inditex-lbo",
+        "tags": ["Corporate Finance", "LBO", "Valuation", "Financial Modelling", "Excel"],
+        "summary": (
+            "An academic leveraged buyout of Inditex: entry valuation, a three-tranche senior "
+            "debt structure with cash sweep and covenants, and sponsor returns under four growth "
+            "scenarios. It asks whether a private equity fund could pay market price plus a "
+            "premium and still reach a 20% IRR. Team project (3 people), MEFI. Hypothetical "
+            "transaction, not affiliated with Inditex."
+        ),
+        "results": [
+            "Entry at 18.1x EBITDA (EV of €203.7bn) with 4.0x senior leverage.",
+            "Base case: 11.1% IRR and 1.69x MoM on a 2031 exit at 18x, well below the 20% target.",
+            "Raising debt from 4.0x to 5.0x adds only 0.2 points of IRR in the base case; exiting at 16x cuts it to 8.3%.",
+        ],
+        "hero_img": "assets/img/projects/lbo_hero.png",
+        "hero_caption": "Sponsor IRR by revenue growth and exit multiple.",
+        "secondary_img": "assets/img/projects/lbo_secondary.png",
+        "secondary_caption": "Sponsor IRR by debt structure, with interest deductibility capped at 30% of EBITDA.",
+    },
+    {
+        "slug": "yieldcurve",
+        "name": "Euro Area Yield Curve: Principal Component Analysis",
+        "repo": "https://github.com/pablolopse/euro-yield-curve-pca",
+        "tags": ["Python", "scikit-learn", "Fixed Income", "PCA", "Clustering"],
+        "summary": (
+            "PCA of daily changes in the ECB's AAA euro area spot curve (11 maturities, 2004 to "
+            "2026), compared across three monetary policy periods and against regimes detected "
+            "with k-means. Team project (2 people), MEFI."
+        ),
+        "results": [
+            "Three factors (level, slope, curvature) explain 94.8% of the variance.",
+            "PC1 is not a parallel shift: the 3-month rate barely loads (0.04), anchored by policy rates.",
+            "Clustering places the regime breaks in February 2009, July 2014 and October 2022; Covid does not register as one.",
+        ],
+        "hero_img": "assets/img/projects/yieldcurve_hero.png",
+        "hero_caption": "Loadings of the first three principal components, full sample.",
+        "secondary_img": "assets/img/projects/yieldcurve_secondary.png",
+        "secondary_caption": "PC1 loadings by period.",
+    },
+    {
         "slug": "orderbook",
         "name": "Order Book Predictor — Neural Order Flow Forecasting",
         "repo": "https://github.com/pablolopse/orderbook_predictors",
