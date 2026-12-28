@@ -15,7 +15,7 @@
     <p class="eyebrow">Portfolio</p>
     <h1>Pablo López Serna</h1>
     <p class="tagline">Physicist → Quant. Master&#39;s in Financial Engineering &amp; Innovation.</p>
-    <p class="bio">Physics graduate (University of Salamanca) moving into quantitative finance through a Master&#39;s in Financial Engineering and Innovation at UPM. Background in computational and statistical physics, now applied to market microstructure, derivatives pricing, and stochastic modeling.</p>
+    <p class="bio">Physics graduate (University of Salamanca) moving into quantitative finance through a Master&#39;s in Financial Engineering and Innovation at Instituto BME. Background in computational and statistical physics, now applied to market microstructure, derivatives pricing, and stochastic modeling.</p>
     <div class="links">
       <a href="mailto:pmpls13@gmail.com">Email</a>
       <a href="https://github.com/pablolopse" target="_blank" rel="noopener">GitHub</a>
@@ -62,23 +62,23 @@
       
       <article class="project-card">
         <a href="assets/img/projects/yieldcurve_hero.png" target="_blank" rel="noopener">
-          <img src="assets/img/projects/yieldcurve_hero.png" alt="Loadings of the first three principal components, full sample." loading="lazy">
+          <img src="assets/img/projects/yieldcurve_hero.png" alt="Average curve in each regime found by k-means." loading="lazy">
         </a>
-        <figcaption class="img-caption">Loadings of the first three principal components, full sample.</figcaption>
+        <figcaption class="img-caption">Average curve in each regime found by k-means.</figcaption>
         <div class="project-body">
-          <h3>Euro Area Yield Curve: Principal Component Analysis</h3>
+          <h3>Euro Area Yield Curve: PCA &amp; Regime Detection</h3>
           <div class="tags">
             <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Fixed Income</span><span class="tag">PCA</span><span class="tag">Clustering</span>
           </div>
-          <p class="summary">PCA of daily changes in the ECB&#39;s AAA euro area spot curve (11 maturities, 2004 to 2026), compared across three monetary policy periods and against regimes detected with k-means. Team project (2 people), MEFI.</p>
+          <p class="summary">PCA of daily changes in the ECB&#39;s AAA euro area spot curve (11 maturities, 2004 to 2026). K-means then splits the history into regimes, and an out-of-sample test checks whether knowing the regime helps to hedge a 10-year position. Team project (2 people), MEFI, extended afterwards.</p>
           <ul class="results">
-            <li>Three factors (level, slope, curvature) explain 94.8% of the variance.</li><li>PC1 is not a parallel shift: the 3-month rate barely loads (0.04), anchored by policy rates.</li><li>Clustering places the regime breaks in February 2009, July 2014 and October 2022; Covid does not register as one.</li>
+            <li>Three factors (level, slope, curvature) explain 94.8% of the variance.</li><li>Regimes break in February 2009, July 2014 and October 2022. Covid does not show up as one.</li><li>Hedging with same-regime data removes 71.5% of the risk, less than the 76.0% obtained with the full history.</li>
           </ul>
           
           <a href="assets/img/projects/yieldcurve_secondary.png" target="_blank" rel="noopener">
-            <img class="secondary-img" src="assets/img/projects/yieldcurve_secondary.png" alt="PC1 loadings by period." loading="lazy">
+            <img class="secondary-img" src="assets/img/projects/yieldcurve_secondary.png" alt="Loadings of the first three principal components, full sample." loading="lazy">
           </a>
-          <figcaption class="img-caption">PC1 loadings by period.</figcaption>
+          <figcaption class="img-caption">Loadings of the first three principal components, full sample.</figcaption>
           
           <a class="repo-link" href="https://github.com/pablolopse/euro-yield-curve-pca" target="_blank" rel="noopener">View repository →</a>
         </div>
@@ -215,11 +215,11 @@
       
       <div class="cv-entry">
         <div class="cv-entry-head">
-          <strong>Technical University of Madrid (UPM), Spain</strong>
+          <strong>Instituto BME, Madrid</strong>
           <span class="period">Sep 2026 – Expected Jun 2027</span>
         </div>
         <p class="degree">Master in Financial Engineering and Innovation</p>
-        <ul><li>Advanced curriculum: Game Theory, Advanced Probability, Financial Mathematics, Machine Learning.</li><li>Core modules and seminars led by industry practitioners and quantitative finance experts.</li></ul>
+        <ul><li>Corporate Finance, Valuation, Debt Structuring, Financial Mathematics, Machine Learning.</li><li>Core modules taught by industry practitioners.</li></ul>
       </div>
       
       <div class="cv-entry">
@@ -247,8 +247,13 @@
       <div class="skills-grid">
         
         <div>
+          <p class="skill-group">Finance</p>
+          <div class="tags"><span class="tag">Financial statement analysis</span><span class="tag">LBO modelling</span><span class="tag">Debt structuring</span><span class="tag">Valuation</span><span class="tag">Yield curves</span><span class="tag">Derivatives pricing</span></div>
+        </div>
+        
+        <div>
           <p class="skill-group">Programming &amp; Tools</p>
-          <div class="tags"><span class="tag">Python (NumPy, Pandas, scikit-learn, TensorFlow/Keras)</span><span class="tag">Fortran</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">Git</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">Python (NumPy, Pandas, scikit-learn, TensorFlow/Keras)</span><span class="tag">Fortran</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">Git</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
         </div>
         
         <div>
@@ -273,7 +278,7 @@
           <span class="period">Jul 2025 – Sep 2025</span>
         </div>
         <p class="degree">Coral Homes / Lone Star Funds · Madrid, Spain</p>
-        <ul><li>Conducted quantitative analysis on a REO land portfolio using Python and Pandas.</li><li>Developed statistical models to identify asset demand dynamics and optimize disposition strategies.</li><li>Delivered dashboards and analytical forecasts for portfolio risk and performance.</li></ul>
+        <ul><li>Analysed asset demand in a granular REO land portfolio, structuring every transaction since 2022.</li><li>Built and compared forecasting models to support the disposal strategy, testing robustness and sensitivities.</li><li>Presented results, methodology and model limitations to the team.</li></ul>
       </div>
       
       <div class="cv-entry">
@@ -291,23 +296,32 @@
           <span class="period">Feb 2023 – Jan 2024</span>
         </div>
         <p class="degree">ViralPlan · Barcelona, Spain</p>
-        <ul><li>Architected software systems and optimized development lifecycles for analytics/automation tools.</li><li>Led a remote engineering team; reduced API latency by 35%.</li><li>Designed internal dashboards for data-driven business decisions.</li></ul>
+        <ul><li>Led 3 engineers building internal tools that semi-automated content plans for client companies.</li><li>Cut API latency by 35% by profiling and optimising production code.</li></ul>
       </div>
       
       <div class="cv-entry">
         <div class="cv-entry-head">
-          <strong>Core Developer</strong>
+          <strong>Algorithmic Trading Developer</strong>
           <span class="period">Oct 2022 – May 2023</span>
         </div>
         <p class="degree">Smart Crypto · Barcelona, Spain</p>
-        <ul><li>Developed blockchain-integrated financial simulation tools and quantitative pricing models.</li><li>Researched tokenomics, market mechanisms, and algorithmic designs for DeFi.</li></ul>
+        <ul><li>Developed a live algorithmic trading system for crypto futures on OKX.</li><li>Synchronised orders across ~60 accounts so that fills were fair between accounts without moving the price.</li></ul>
+      </div>
+      
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <strong>Full Stack Engineer</strong>
+          <span class="period">Sep 2020 – Jan 2022</span>
+        </div>
+        <p class="degree">BISITE Research Group, University of Salamanca · Salamanca, Spain</p>
+        <ul><li>Built data pipelines and web applications for AI and IoT research projects.</li></ul>
       </div>
       
     </div>
 
     <div class="cv-block">
       <h3>Awards</h3>
-      <ul><li>RSEF – GEFES Research Awards for Undergraduate Students (2026)</li><li>University of Salamanca Magna Cum Laude Award for Academic and Professional Excellence (2025)</li></ul>
+      <ul><li>RSEF – GEFES Research Awards for Undergraduate Students (2026)</li><li>University of Salamanca Magna Cum Laude Young Talent Award, 2nd place in Sciences (2025)</li></ul>
     </div>
 
     <div class="cv-block">

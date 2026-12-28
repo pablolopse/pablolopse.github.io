@@ -1,123 +1,128 @@
-\documentclass[a4paper]{article}
-\usepackage{cmap}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{geometry}
-\geometry{left=1.6cm, right=1.6cm, top=1cm, bottom=1cm}
-\usepackage[hidelinks]{hyperref}
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,left=0.55in,right=0.55in,top=0.45in,bottom=0.4in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={Pablo López Serna - CV},pdfauthor={Pablo López Serna}]{hyperref}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
 \setlength{\parindent}{0pt}
 
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{3pt}
-\setlist[itemize]{leftmargin=*, topsep=1pt, itemsep=0pt, parsep=0pt, label=\textbullet}
+\titleformat{\section}{\scshape\raggedright\large\bfseries}{}{0em}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\newcommand{\entry}[4]{%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \small #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\par\vspace{1pt}}
+\newcommand{\project}[2]{%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \small #2 \\
+  \end{tabular*}\par\vspace{1pt}}
+\newenvironment{points}{%
+  \begin{itemize}[leftmargin=1.1em, labelsep=0.5em, itemsep=1pt, topsep=0pt, parsep=0pt, partopsep=0pt, label=\raisebox{0.15ex}{\scriptsize$\bullet$}]\small}%
+  {\end{itemize}\vspace{4pt}}
+\newcommand{\code}[1]{\href{https://github.com/pablolopse/#1}{\underline{code}}}
 
 \begin{document}
-\pagestyle{empty}
-\small
 
 \begin{center}
-    {\Huge \textbf{Pablo López Serna}} \\
-    \vspace{0.2cm}
-    \href{mailto:pmpls13@gmail.com}{pmpls13@gmail.com} \,|\, \href{tel:0034669947627}{+34 669946627} \,|\,
-    \href{https://github.com/pablolopse}{GitHub} \,|\,
-    \href{https://www.linkedin.com/in/pablolopse/}{LinkedIn}
+    {\Huge\bfseries Pablo López Serna} \\[4pt]
+    \small Madrid, Spain $|$ \href{mailto:pmpls13@gmail.com}{pmpls13@gmail.com} $|$
+    \href{tel:+34669947627}{+34 669 947 627} $|$
+    \href{https://www.linkedin.com/in/pablolopse/}{linkedin.com/in/pablolopse} $|$
+    \href{https://github.com/pablolopse}{github.com/pablolopse}
 \end{center}
+\vspace{-6pt}
 
-\vspace{0.12cm}
+\section{Education}
+\entry{Instituto BME}{Madrid, Spain}
+      {Master in Financial Engineering and Innovation (MEFI)}{Sep 2026 -- Jun 2027 (expected)}
+\begin{points}
+  \item Corporate Finance, Valuation, Debt Structuring, Financial Mathematics, Machine Learning.
+\end{points}
+\entry{University of Salamanca}{Salamanca, Spain}
+      {BSc in Physics}{Sep 2022 -- Jul 2026}
+\begin{points}
+  \item Honours in Computational and Statistical Physics.
+\end{points}
+\entry{Imperial College London}{London, UK}
+      {Summer School in Machine Learning, Statistics and Trading Systems}{Jun 2025 -- Jul 2025}
+\vspace{2pt}
 
-\section*{Education}
+\section{Professional Experience}
+\entry{Coral Homes / Lone Star Funds}{Madrid, Spain}
+      {Interim Quant Analyst}{Jul 2025 -- Sep 2025}
+\begin{points}
+  \item Analysed asset demand in a granular REO land portfolio, structuring every transaction since 2022.
+  \item Built and compared forecasting models to support the disposal strategy, testing robustness and sensitivities.
+  \item Presented results, methodology and model limitations to the team in regular presentations.
+\end{points}
+\entry{ViralPlan}{Barcelona, Spain}
+      {Lead Software Engineer}{Feb 2023 -- Jan 2024}
+\begin{points}
+  \item Led 3 engineers building internal tools that semi-automated content plans; cut API latency by \textbf{35\%}.
+\end{points}
+\entry{Smart Crypto}{Barcelona, Spain}
+      {Algorithmic Trading Developer}{Oct 2022 -- May 2023}
+\begin{points}
+  \item Developed a live algorithmic trading system for crypto futures on OKX, executing across $\sim$60 accounts.
+\end{points}
+\entry{BISITE Research Group, University of Salamanca}{Salamanca, Spain}
+      {Full Stack Engineer}{Sep 2020 -- Jan 2022}
+\begin{points}
+  \item Built data pipelines and web applications for AI and IoT research projects.
+\end{points}
 
-\textbf{Technical University of Madrid (UPM), Spain} \hfill Sep 2026 -- Expected Jun 2027 \\
-\textit{Master in Financial Engineering and Innovation}
-\begin{itemize}
-    \item Advanced curriculum: Game Theory, Advanced Probability, Financial Mathematics, Machine Learning. Core modules led by industry practitioners and quantitative finance experts.
-\end{itemize}
+\section{Projects}
+\project{Inditex: LBO and Annual Accounts Analysis (MEFI)}
+        {Excel $|$ \href{https://github.com/pablolopse/inditex-lbo}{\underline{slides}}}
+\begin{points}
+  \item LBO at \textbf{18.1x} EBITDA, \textbf{4.0x} senior debt: \textbf{11.1\%} base-case IRR, short of a 20\% target (team of three).
+  \item Analysed Inditex's liquidity, leverage and cash; delivered an executive report and presentation (team of four).
+\end{points}
+\project{Euro Area Yield Curve: PCA and Regime Detection (MEFI)}
+        {Python $|$ \code{euro-yield-curve-pca}}
+\begin{points}
+  \item Three factors explain \textbf{94.8\%} of ECB AAA curve moves (2004-26); k-means regimes, robust PCA (team of two).
+\end{points}
+\project{Options Pricing Library}
+        {Python $|$ \code{options\_pricer}}
+\begin{points}
+  \item European, American and Asian options with analytic Greeks; tree and PDE prices within \textbf{0.1\%} of the closed form.
+\end{points}
+\project{Order Book Predictor}
+        {Python $|$ \code{orderbook\_predictors}}
+\begin{points}
+  \item Neural network on limit order book data: \textbf{77.3\%} out-of-sample accuracy vs.\ 71.7\% for a logistic baseline.
+\end{points}
+\project{Monte Carlo Simulation of the 2D Ising Model (Physics Thesis)}
+        {Fortran $|$ \code{ising-model-simulation}}
+\begin{points}
+  \item Metropolis, Glauber and Wolff algorithms; critical temperature within \textbf{0.15\%} of the exact result.
+\end{points}
 
-\textbf{University of Salamanca, Spain} \hfill Sep 2022 -- Jul 2026 \\
-\textit{Bachelor of Science in Physics -- 95th Percentile of cohort}
-\begin{itemize}
-    \item Honours in Computational Physics and Statistical Physics. Coursework: Numerical Methods, Differential Equations, Statistical Physics, Quantum Mechanics.
-\end{itemize}
+\section{Skills}
+{\small
+\begin{tabularx}{\textwidth}{@{}l@{\hspace{0.8em}}>{\raggedright\arraybackslash}X@{}}
+  \textbf{Finance} & Financial statement analysis, LBO modelling, debt structuring, valuation, yield curves, derivatives \\
+  \textbf{Tools} & Excel, Python (pandas, NumPy, scikit-learn), SQL, Fortran, C++, Git \\
+  \textbf{Languages} & Spanish (Native), English (Full Professional), Italian (Elementary), French (Elementary) \\
+\end{tabularx}}
 
-\textbf{Imperial College London} \hfill Jun 2025 -- Jul 2025 \\
-\textit{Summer School in Machine Learning, Statistics, and Trading Systems}
-\begin{itemize}
-    \item Selective programme integrating machine learning, stochastic processes, and quantitative modeling for financial markets.
-\end{itemize}
-
-\vspace{0.08cm}
-
-\section*{Skills}
-\textbf{Programming \& Tools:} Python (NumPy, Pandas, scikit-learn, TensorFlow/Keras), Fortran, C++, SQL, Git, AWS, Docker. \\
-\textbf{Quantitative Methods:} Probability Theory, Stochastic Calculus, Monte Carlo Methods, Optimization, Time Series Analysis, Game Theory. \\
-\textbf{Languages:} Spanish (Native), English (Full Professional), French (Elementary), Italian (Elementary).
-
-\vspace{0.08cm}
-
-\section*{Projects \& Research}
-
-\textbf{Options Pricer -- Monte Carlo \& Black--Scholes Framework} \hfill \href{https://github.com/pablolopse/options_pricer}{[code]} \\
-\textit{Independent Project}
-\begin{itemize}
-    \item Built a Python pricing engine cross-validating Black-Scholes, Merton jump-diffusion, binomial tree, finite-difference, and Longstaff-Schwartz Monte Carlo methods with analytic Greeks; binomial and finite-difference prices converge to within 0.1\% of the closed-form Black-Scholes benchmark.
-\end{itemize}
-
-\textbf{Order Book Predictor -- Neural Order Flow Forecasting} \hfill \href{https://github.com/pablolopse/orderbook_predictors}{[code]} \\
-\textit{Independent Project}
-\begin{itemize}
-    \item Trained a neural network on limit-order-book snapshots to predict short-term mid-price direction, reaching 77.3\% out-of-sample accuracy versus a 71.7\% logistic-regression baseline.
-\end{itemize}
-
-\textbf{Monte Carlo Simulation Algorithms for the Ising Model} \hfill \href{https://github.com/pablolopse/ising-model-simulation}{[code]} \\
-\textit{Tutored project for Physics Degree}
-\begin{itemize}
-    \item Implemented Metropolis, Glauber, and Wolff Monte Carlo algorithms in Fortran; estimated the critical temperature within 0.15\% of the exact Onsager solution via finite-size scaling.
-\end{itemize}
-
-\textbf{Modeling of Topological Charge of Magnetic Structures Under Realistic Excitations} \hfill \textit{In progress} \\
-\textit{Tutored project for RSEF - GEFES Research Award}
-
-\vspace{0.08cm}
-
-\section*{Awards}
-\begin{itemize}
-    \item RSEF - GEFES Research Awards for Undergraduate Students (2026)
-    \item University of Salamanca Magna Cum Laude Award for Academic and Professional Excellence (2025)
-\end{itemize}
-
-\vspace{0.08cm}
-
-\section*{Professional Experience}
-
-\textbf{Interim Quant Analyst -- Coral Homes / Lone Star Funds} \hfill Jul 2025 -- Sep 2025 \\
-\textit{Madrid, Spain}
-\begin{itemize}
-    \item Conducted quantitative analysis on a REO land portfolio using Python and Pandas; built statistical models and dashboards to optimize disposition strategy and forecast portfolio risk.
-\end{itemize}
-
-\textbf{Freelance Software Developer} \hfill Feb 2022 -- Present \\
-\textit{Independent Contractor}
-\begin{itemize}
-    \item Built automation, data-analytics pipelines, and backend infrastructure for clients in tech and finance; improved data processing throughput by 40\%+ using Python, SQL, and AWS.
-\end{itemize}
-
-\textbf{Lead Software Engineer -- ViralPlan} \hfill Feb 2023 -- Jan 2024 \\
-\textit{Barcelona, Spain}
-\begin{itemize}
-    \item Led a remote engineering team, reducing API latency by 35\%, and designed internal dashboards for data-driven decisions.
-\end{itemize}
-
-\textbf{Core Developer -- Smart Crypto} \hfill Oct 2022 -- May 2023 \\
-\textit{Barcelona, Spain}
-\begin{itemize}
-    \item Developed blockchain-integrated financial simulation tools and researched tokenomics for DeFi pricing mechanisms.
-\end{itemize}
-
-\vspace{0.08cm}
-
-\section*{Interests}
-\textbf{Pyfano} volunteer/mentor (childhood cancer) \,|\, Profitable \textbf{poker} (3-max Hyper-Turbo) \,|\, \textbf{Chess} \,|\, Darts, horse riding \& breeding
+\section{Awards \& Activities}
+\begin{points}
+  \item RSEF -- GEFES Research Award for Undergraduate Students (2026).
+  \item University of Salamanca Magna Cum Laude Young Talent Award, 2nd place in Sciences (2025).
+  \item Volunteer and mentor at Pyfano, a childhood cancer charity. Interests: chess, horse riding.
+\end{points}
 
 \end{document}

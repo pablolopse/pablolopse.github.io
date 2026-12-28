@@ -3,7 +3,7 @@ PROFILE = {
     "tagline": "Physicist → Quant. Master's in Financial Engineering & Innovation.",
     "bio": (
         "Physics graduate (University of Salamanca) moving into quantitative "
-        "finance through a Master's in Financial Engineering and Innovation at UPM. Background in "
+        "finance through a Master's in Financial Engineering and Innovation at Instituto BME. Background in "
         "computational and statistical physics, now applied to market microstructure, derivatives "
         "pricing, and stochastic modeling."
     ),
@@ -38,23 +38,24 @@ PROJECTS = [
     },
     {
         "slug": "yieldcurve",
-        "name": "Euro Area Yield Curve: Principal Component Analysis",
+        "name": "Euro Area Yield Curve: PCA & Regime Detection",
         "repo": "https://github.com/pablolopse/euro-yield-curve-pca",
         "tags": ["Python", "scikit-learn", "Fixed Income", "PCA", "Clustering"],
         "summary": (
             "PCA of daily changes in the ECB's AAA euro area spot curve (11 maturities, 2004 to "
-            "2026), compared across three monetary policy periods and against regimes detected "
-            "with k-means. Team project (2 people), MEFI."
+            "2026). K-means then splits the history into regimes, and an out-of-sample test checks "
+            "whether knowing the regime helps to hedge a 10-year position. Team project (2 people), "
+            "MEFI, extended afterwards."
         ),
         "results": [
             "Three factors (level, slope, curvature) explain 94.8% of the variance.",
-            "PC1 is not a parallel shift: the 3-month rate barely loads (0.04), anchored by policy rates.",
-            "Clustering places the regime breaks in February 2009, July 2014 and October 2022; Covid does not register as one.",
+            "Regimes break in February 2009, July 2014 and October 2022. Covid does not show up as one.",
+            "Hedging with same-regime data removes 71.5% of the risk, less than the 76.0% obtained with the full history.",
         ],
         "hero_img": "assets/img/projects/yieldcurve_hero.png",
-        "hero_caption": "Loadings of the first three principal components, full sample.",
+        "hero_caption": "Average curve in each regime found by k-means.",
         "secondary_img": "assets/img/projects/yieldcurve_secondary.png",
-        "secondary_caption": "PC1 loadings by period.",
+        "secondary_caption": "Loadings of the first three principal components, full sample.",
     },
     {
         "slug": "orderbook",
@@ -177,12 +178,12 @@ PROJECTS = [
 
 EDUCATION = [
     {
-        "school": "Technical University of Madrid (UPM), Spain",
+        "school": "Instituto BME, Madrid",
         "degree": "Master in Financial Engineering and Innovation",
         "period": "Sep 2026 – Expected Jun 2027",
         "details": [
-            "Advanced curriculum: Game Theory, Advanced Probability, Financial Mathematics, Machine Learning.",
-            "Core modules and seminars led by industry practitioners and quantitative finance experts.",
+            "Corporate Finance, Valuation, Debt Structuring, Financial Mathematics, Machine Learning.",
+            "Core modules taught by industry practitioners.",
         ],
     },
     {
@@ -211,9 +212,9 @@ EXPERIENCE = [
         "location": "Madrid, Spain",
         "period": "Jul 2025 – Sep 2025",
         "details": [
-            "Conducted quantitative analysis on a REO land portfolio using Python and Pandas.",
-            "Developed statistical models to identify asset demand dynamics and optimize disposition strategies.",
-            "Delivered dashboards and analytical forecasts for portfolio risk and performance.",
+            "Analysed asset demand in a granular REO land portfolio, structuring every transaction since 2022.",
+            "Built and compared forecasting models to support the disposal strategy, testing robustness and sensitivities.",
+            "Presented results, methodology and model limitations to the team.",
         ],
     },
     {
@@ -232,30 +233,39 @@ EXPERIENCE = [
         "location": "Barcelona, Spain",
         "period": "Feb 2023 – Jan 2024",
         "details": [
-            "Architected software systems and optimized development lifecycles for analytics/automation tools.",
-            "Led a remote engineering team; reduced API latency by 35%.",
-            "Designed internal dashboards for data-driven business decisions.",
+            "Led 3 engineers building internal tools that semi-automated content plans for client companies.",
+            "Cut API latency by 35% by profiling and optimising production code.",
         ],
     },
     {
-        "role": "Core Developer",
+        "role": "Algorithmic Trading Developer",
         "org": "Smart Crypto",
         "location": "Barcelona, Spain",
         "period": "Oct 2022 – May 2023",
         "details": [
-            "Developed blockchain-integrated financial simulation tools and quantitative pricing models.",
-            "Researched tokenomics, market mechanisms, and algorithmic designs for DeFi.",
+            "Developed a live algorithmic trading system for crypto futures on OKX.",
+            "Synchronised orders across ~60 accounts so that fills were fair between accounts without moving the price.",
+        ],
+    },
+    {
+        "role": "Full Stack Engineer",
+        "org": "BISITE Research Group, University of Salamanca",
+        "location": "Salamanca, Spain",
+        "period": "Sep 2020 – Jan 2022",
+        "details": [
+            "Built data pipelines and web applications for AI and IoT research projects.",
         ],
     },
 ]
 
 AWARDS = [
     "RSEF – GEFES Research Awards for Undergraduate Students (2026)",
-    "University of Salamanca Magna Cum Laude Award for Academic and Professional Excellence (2025)",
+    "University of Salamanca Magna Cum Laude Young Talent Award, 2nd place in Sciences (2025)",
 ]
 
 SKILLS = {
-    "Programming & Tools": ["Python (NumPy, Pandas, scikit-learn, TensorFlow/Keras)", "Fortran", "C++", "SQL", "Git", "AWS", "Docker"],
+    "Finance": ["Financial statement analysis", "LBO modelling", "Debt structuring", "Valuation", "Yield curves", "Derivatives pricing"],
+    "Programming & Tools": ["Excel", "Python (NumPy, Pandas, scikit-learn, TensorFlow/Keras)", "Fortran", "C++", "SQL", "Git", "AWS", "Docker"],
     "Quantitative Methods": ["Probability Theory", "Stochastic Calculus", "Monte Carlo Methods", "Optimization", "Time Series Analysis", "Game Theory"],
     "Languages": ["Spanish (Native)", "English (Full Professional)", "French (Elementary)", "Italian (Elementary)"],
 }
