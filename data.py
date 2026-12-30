@@ -1,8 +1,8 @@
 PROFILE = {
     "name": "Pablo López Serna",
-    "tagline": "Physicist → Quant. Master's in Financial Engineering & Innovation.",
+    "tagline": "Physicist → Finance. Master's in Financial Engineering & Innovation.",
     "bio": (
-        "Physics graduate (University of Salamanca) moving into quantitative "
+        "Physics graduate (University of Salamanca) moving into "
         "finance through a Master's in Financial Engineering and Innovation at Instituto BME. Background in "
         "computational and statistical physics, now applied to market microstructure, derivatives "
         "pricing, and stochastic modeling."
