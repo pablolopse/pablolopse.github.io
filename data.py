@@ -117,6 +117,30 @@ PROJECTS = [
         "secondary_caption": "Antithetic-variates Monte Carlo: ~30% lower standard error than plain Monte Carlo at every path count.",
     },
     {
+        "slug": "skyrmion",
+        "name": "Topological Charge and Skyrmion Writing under Realistic Excitations",
+        "paper": "assets/papers/skyrmion_topological_charge.pdf",
+        "tags": ["MuMax3", "Micromagnetics", "Stochastic Simulation", "Maximum Likelihood", "Statistical Physics"],
+        "summary": (
+            "Research paper for the GEFES award for students of the Spanish Royal Society of "
+            "Physics (RSEF), supervised by Felipe García Sánchez. It simulates how a field pulse "
+            "combined with a local anisotropy drop writes a skyrmion into a Pt/Co-like thin film, "
+            "and measures how the energy barrier changes with the field."
+        ),
+        "results": [
+            "Across 500 stochastic runs at 300 K, the write probability follows a constant-rate "
+            "process and ln τ is linear in the field (R² = 0.993).",
+            "The nucleation barrier falls at 300 meV/T between 100 and 400 mT. The same grid at "
+            "T = 0 writes nothing.",
+            "The absolute barrier depends on the simulation mesh. Its slope with the field shows no "
+            "detectable dependence, although the test uses only two amplitudes.",
+        ],
+        "hero_img": "assets/img/projects/skyrmion_hero.png",
+        "hero_caption": "Write probability against pulse length, and characteristic time against field.",
+        "secondary_img": "assets/img/projects/skyrmion_secondary.png",
+        "secondary_caption": "Writing at 400 mT and 300 K: initial state, last frame before the charge changes, and skyrmion.",
+    },
+    {
         "slug": "ising",
         "name": "Monte Carlo Simulation of the 2D Ising Model",
         "repo": "https://github.com/pablolopse/ising-model-simulation",

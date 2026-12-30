@@ -6,11 +6,19 @@
 <title>Pablo López Serna | Portfolio</title>
 <meta name="description" content="Physicist → Finance. Master&#39;s in Financial Engineering &amp; Innovation.">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="alternate" hreflang="en" href="https://pablolopse.github.io/">
+<link rel="alternate" hreflang="es" href="https://pablolopse.github.io/es/">
 <link rel="icon" href="data:,">
 </head>
 <body>
 
 <header class="masthead">
+  <div class="page langbar">
+    <nav class="lang" aria-label="Language">
+      <a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+      <a href="es/" lang="es" hreflang="es" title="Español">ES</a>
+    </nav>
+  </div>
   <div class="page masthead-grid">
     <div>
       <h1>Pablo López Serna</h1>
@@ -169,6 +177,35 @@
             <figure>
               <a href="assets/img/projects/options_secondary.png" target="_blank" rel="noopener"><img src="assets/img/projects/options_secondary.png" alt="Antithetic-variates Monte Carlo: ~30% lower standard error than plain Monte Carlo at every path count." loading="lazy"></a>
               <figcaption>Antithetic-variates Monte Carlo: ~30% lower standard error than plain Monte Carlo at every path count.</figcaption>
+            </figure>
+          </details>
+          
+        </div>
+      </div>
+    </article>
+    
+    <article class="note">
+      <h3>Topological Charge and Skyrmion Writing under Realistic Excitations</h3>
+      <div class="note-grid">
+        <div class="note-text">
+          <p>Research paper for the GEFES award for students of the Spanish Royal Society of Physics (RSEF), supervised by Felipe García Sánchez. It simulates how a field pulse combined with a local anisotropy drop writes a skyrmion into a Pt/Co-like thin film, and measures how the energy barrier changes with the field.</p>
+          <ul><li>Across 500 stochastic runs at 300 K, the write probability follows a constant-rate process and ln τ is linear in the field (R² = 0.993).</li><li>The nucleation barrier falls at 300 meV/T between 100 and 400 mT. The same grid at T = 0 writes nothing.</li><li>The absolute barrier depends on the simulation mesh. Its slope with the field shows no detectable dependence, although the test uses only two amplitudes.</li></ul>
+          <p class="methods">MuMax3, Micromagnetics, Stochastic Simulation, Maximum Likelihood, Statistical Physics</p>
+          <p><a href="assets/papers/skyrmion_topological_charge.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a></p>
+        </div>
+        <div class="note-exhibit">
+          
+          <figure>
+            <a href="assets/img/projects/skyrmion_hero.png" target="_blank" rel="noopener"><img src="assets/img/projects/skyrmion_hero.png" alt="Write probability against pulse length, and characteristic time against field." loading="lazy"></a>
+            <figcaption>Write probability against pulse length, and characteristic time against field.</figcaption>
+          </figure>
+          
+          
+          <details>
+            <summary>Show second chart</summary>
+            <figure>
+              <a href="assets/img/projects/skyrmion_secondary.png" target="_blank" rel="noopener"><img src="assets/img/projects/skyrmion_secondary.png" alt="Writing at 400 mT and 300 K: initial state, last frame before the charge changes, and skyrmion." loading="lazy"></a>
+              <figcaption>Writing at 400 mT and 300 K: initial state, last frame before the charge changes, and skyrmion.</figcaption>
             </figure>
           </details>
           
@@ -378,6 +415,13 @@
     <p><a href="mailto:pmpls13@gmail.com">pmpls13@gmail.com</a></p>
   </div>
 </footer>
+
+<script>
+/* Keep the current section when switching language */
+document.querySelectorAll(".lang a").forEach(function (a) {
+  a.addEventListener("click", function () { a.hash = location.hash; });
+});
+</script>
 
 </body>
 </html>

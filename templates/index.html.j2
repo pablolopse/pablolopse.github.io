@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ t.lang }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ profile.name }} | Portfolio</title>
 <meta name="description" content="{{ profile.tagline }}">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="{{ root }}assets/css/style.css">
+<link rel="alternate" hreflang="en" href="https://pablolopse.github.io/">
+<link rel="alternate" hreflang="es" href="https://pablolopse.github.io/es/">
 <link rel="icon" href="data:,">
 </head>
 <body>
 
 <header class="masthead">
+  <div class="page langbar">
+    <nav class="lang" aria-label="{{ t.language }}">
+      <a href="{{ root }}{{ 'index.html' if preview else ('./' if root == '' else '') }}" lang="en" hreflang="en" title="English"{% if t.lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+      <a href="{{ root }}es/{{ 'index.html' if preview else '' }}" lang="es" hreflang="es" title="Español"{% if t.lang == 'es' %} aria-current="true"{% endif %}>ES</a>
+    </nav>
+  </div>
   <div class="page masthead-grid">
     <div>
       <h1>{{ profile.name }}</h1>
@@ -20,24 +28,24 @@
       <div><dt>Email</dt><dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">in/pablolopse</a></dd></div>
       <div><dt>GitHub</dt><dd><a href="{{ profile.github }}" target="_blank" rel="noopener">pablolopse</a></dd></div>
-      <div><dt>CV</dt><dd><a href="{{ profile.cv_pdf }}" target="_blank" rel="noopener">Download PDF</a></dd></div>
+      <div><dt>CV</dt><dd><a href="{{ root }}{{ profile.cv_pdf }}" target="_blank" rel="noopener">{{ t.download }}</a></dd></div>
     </dl>
   </div>
 </header>
 
-<nav class="sections" aria-label="Sections">
+<nav class="sections" aria-label="{{ t.sections }}">
   <div class="page">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
+    <a href="#projects">{{ t.projects }}</a>
+    <a href="#experience">{{ t.experience }}</a>
+    <a href="#education">{{ t.education }}</a>
+    <a href="#skills">{{ t.skills }}</a>
   </div>
 </nav>
 
 <main class="page">
 
   <section id="projects">
-    <h2>Projects</h2>
+    <h2>{{ t.projects }}</h2>
     {% for p in projects %}
     <article class="note{% if p.table %} note-lead{% endif %}">
       <h3>{{ p.name }}</h3>
@@ -46,7 +54,7 @@
           <p>{{ p.summary }}</p>
           <ul>{% for r in p.results %}<li>{{ r }}</li>{% endfor %}</ul>
           <p class="methods">{{ p.tags | join(", ") }}</p>
-          <p><a href="{{ p.repo }}" target="_blank" rel="noopener">View repository</a></p>
+          <p>{% if p.paper %}<a href="{{ root }}{{ p.paper }}" target="_blank" rel="noopener">{{ t.paper }}</a>{% endif %}{% if p.repo %}<a href="{{ p.repo }}" target="_blank" rel="noopener">{{ t.repo }}</a>{% endif %}</p>
         </div>
         <div class="note-exhibit">
           {% if p.table %}
@@ -68,15 +76,15 @@
           <p class="source">{{ p.table.note }}</p>
           {% else %}
           <figure>
-            <a href="{{ p.hero_img }}" target="_blank" rel="noopener"><img src="{{ p.hero_img }}" alt="{{ p.hero_caption }}" loading="lazy"></a>
+            <a href="{{ root }}{{ p.hero_img }}" target="_blank" rel="noopener"><img src="{{ root }}{{ p.hero_img }}" alt="{{ p.hero_caption }}" loading="lazy"></a>
             <figcaption>{{ p.hero_caption }}</figcaption>
           </figure>
           {% endif %}
           {% if p.secondary_img %}
           <details>
-            <summary>{% if p.table %}Show returns by debt structure{% else %}Show second chart{% endif %}</summary>
+            <summary>{% if p.table %}{{ t.show_debt }}{% else %}{{ t.show_chart }}{% endif %}</summary>
             <figure>
-              <a href="{{ p.secondary_img }}" target="_blank" rel="noopener"><img src="{{ p.secondary_img }}" alt="{{ p.secondary_caption }}" loading="lazy"></a>
+              <a href="{{ root }}{{ p.secondary_img }}" target="_blank" rel="noopener"><img src="{{ root }}{{ p.secondary_img }}" alt="{{ p.secondary_caption }}" loading="lazy"></a>
               <figcaption>{{ p.secondary_caption }}</figcaption>
             </figure>
           </details>
@@ -88,7 +96,7 @@
   </section>
 
   <section id="experience">
-    <h2>Professional experience</h2>
+    <h2>{{ t.experience_long }}</h2>
     {% for x in experience %}
     <div class="entry">
       <p class="period">{{ x.period }}</p>
@@ -102,7 +110,7 @@
   </section>
 
   <section id="education">
-    <h2>Education</h2>
+    <h2>{{ t.education }}</h2>
     {% for e in education %}
     <div class="entry">
       <p class="period">{{ e.period }}</p>
@@ -116,7 +124,7 @@
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
+    <h2>{{ t.skills }}</h2>
     <dl class="ledger">
       {% for group, items in skills.items() %}
       <div><dt>{{ group }}</dt><dd>{{ items | join(", ") }}</dd></div>
@@ -125,10 +133,10 @@
   </section>
 
   <section id="awards">
-    <h2>Awards and interests</h2>
+    <h2>{{ t.awards_interests }}</h2>
     <dl class="ledger">
-      <div><dt>Awards</dt><dd><ul>{% for a in awards %}<li>{{ a }}</li>{% endfor %}</ul></dd></div>
-      <div><dt>Interests</dt><dd><ul>{% for i in interests %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>
+      <div><dt>{{ t.awards }}</dt><dd><ul>{% for a in awards %}<li>{{ a }}</li>{% endfor %}</ul></dd></div>
+      <div><dt>{{ t.interests }}</dt><dd><ul>{% for i in interests %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>
     </dl>
   </section>
 
@@ -140,6 +148,13 @@
     <p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
   </div>
 </footer>
+
+<script>
+/* Keep the current section when switching language */
+document.querySelectorAll(".lang a").forEach(function (a) {
+  a.addEventListener("click", function () { a.hash = location.hash; });
+});
+</script>
 
 </body>
 </html>
