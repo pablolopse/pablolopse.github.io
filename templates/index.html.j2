@@ -3,125 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ profile.name }} — Portfolio</title>
+<title>{{ profile.name }} | Portfolio</title>
 <meta name="description" content="{{ profile.tagline }}">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:,">
 </head>
 <body>
 
-<header class="hero">
-  <div class="container hero-inner">
-    <p class="eyebrow">Portfolio</p>
-    <h1>{{ profile.name }}</h1>
-    <p class="tagline">{{ profile.tagline }}</p>
-    <p class="bio">{{ profile.bio }}</p>
-    <div class="links">
-      <a href="mailto:{{ profile.email }}">Email</a>
-      <a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
-      <a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="{{ profile.cv_pdf }}" target="_blank" rel="noopener">Download CV</a>
+<header class="masthead">
+  <div class="page masthead-grid">
+    <div>
+      <h1>{{ profile.name }}</h1>
+      <p class="bio">{{ profile.bio }}</p>
     </div>
+    <dl class="contact">
+      <div><dt>Email</dt><dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">in/pablolopse</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="{{ profile.github }}" target="_blank" rel="noopener">pablolopse</a></dd></div>
+      <div><dt>CV</dt><dd><a href="{{ profile.cv_pdf }}" target="_blank" rel="noopener">Download PDF</a></dd></div>
+    </dl>
   </div>
 </header>
 
-<nav class="tabs container">
-  <a href="#projects">Projects</a>
-  <a href="#cv">CV</a>
+<nav class="sections" aria-label="Sections">
+  <div class="page">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+  </div>
 </nav>
 
-<main class="container">
+<main class="page">
 
   <section id="projects">
     <h2>Projects</h2>
-    <div class="project-grid">
-      {% for p in projects %}
-      <article class="project-card">
-        <a href="{{ p.hero_img }}" target="_blank" rel="noopener">
-          <img src="{{ p.hero_img }}" alt="{{ p.hero_caption }}" loading="lazy">
-        </a>
-        <figcaption class="img-caption">{{ p.hero_caption }}</figcaption>
-        <div class="project-body">
-          <h3>{{ p.name }}</h3>
-          <div class="tags">
-            {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
-          </div>
-          <p class="summary">{{ p.summary }}</p>
-          <ul class="results">
-            {% for r in p.results %}<li>{{ r }}</li>{% endfor %}
-          </ul>
-          {% if p.secondary_img %}
-          <a href="{{ p.secondary_img }}" target="_blank" rel="noopener">
-            <img class="secondary-img" src="{{ p.secondary_img }}" alt="{{ p.secondary_caption }}" loading="lazy">
-          </a>
-          <figcaption class="img-caption">{{ p.secondary_caption }}</figcaption>
-          {% endif %}
-          <a class="repo-link" href="{{ p.repo }}" target="_blank" rel="noopener">View repository →</a>
+    {% for p in projects %}
+    <article class="note{% if p.table %} note-lead{% endif %}">
+      <h3>{{ p.name }}</h3>
+      <div class="note-grid">
+        <div class="note-text">
+          <p>{{ p.summary }}</p>
+          <ul>{% for r in p.results %}<li>{{ r }}</li>{% endfor %}</ul>
+          <p class="methods">{{ p.tags | join(", ") }}</p>
+          <p><a href="{{ p.repo }}" target="_blank" rel="noopener">View repository</a></p>
         </div>
-      </article>
-      {% endfor %}
-    </div>
+        <div class="note-exhibit">
+          {% if p.table %}
+          <div class="table-wrap">
+          <table class="sens">
+            <caption>{{ p.table.title }}</caption>
+            <thead>
+              <tr><td></td><th colspan="{{ p.table.cols | length }}" scope="colgroup">{{ p.table.span }}</th></tr>
+              <tr><th scope="col">{{ p.table.corner }}</th>{% for c in p.table.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+              {% for label, vals in p.table.rows %}
+              {% set r = loop.index0 %}
+              <tr{% if r == p.table.base[0] %} class="base-row"{% endif %}><th scope="row">{{ label }}</th>{% for v in vals %}<td{% if r == p.table.base[0] and loop.index0 == p.table.base[1] %} class="base"{% endif %}>{{ v }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+          <p class="source">{{ p.table.note }}</p>
+          {% else %}
+          <figure>
+            <a href="{{ p.hero_img }}" target="_blank" rel="noopener"><img src="{{ p.hero_img }}" alt="{{ p.hero_caption }}" loading="lazy"></a>
+            <figcaption>{{ p.hero_caption }}</figcaption>
+          </figure>
+          {% endif %}
+          {% if p.secondary_img %}
+          <details>
+            <summary>{% if p.table %}Show returns by debt structure{% else %}Show second chart{% endif %}</summary>
+            <figure>
+              <a href="{{ p.secondary_img }}" target="_blank" rel="noopener"><img src="{{ p.secondary_img }}" alt="{{ p.secondary_caption }}" loading="lazy"></a>
+              <figcaption>{{ p.secondary_caption }}</figcaption>
+            </figure>
+          </details>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
   </section>
 
-  <section id="cv">
-    <h2>CV</h2>
-
-    <div class="cv-block">
-      <h3>Education</h3>
-      {% for e in education %}
-      <div class="cv-entry">
-        <div class="cv-entry-head">
-          <strong>{{ e.school }}</strong>
-          <span class="period">{{ e.period }}</span>
-        </div>
-        <p class="degree">{{ e.degree }}</p>
-        <ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>
-      </div>
-      {% endfor %}
-    </div>
-
-    <div class="cv-block">
-      <h3>Skills</h3>
-      <div class="skills-grid">
-        {% for group, items in skills.items() %}
-        <div>
-          <p class="skill-group">{{ group }}</p>
-          <div class="tags">{% for i in items %}<span class="tag">{{ i }}</span>{% endfor %}</div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3>Professional Experience</h3>
-      {% for x in experience %}
-      <div class="cv-entry">
-        <div class="cv-entry-head">
-          <strong>{{ x.role }}</strong>
-          <span class="period">{{ x.period }}</span>
-        </div>
-        <p class="degree">{{ x.org }}{% if x.location %} · {{ x.location }}{% endif %}</p>
+  <section id="experience">
+    <h2>Professional experience</h2>
+    {% for x in experience %}
+    <div class="entry">
+      <p class="period">{{ x.period }}</p>
+      <div>
+        <h3>{{ x.org }}</h3>
+        <p class="role">{{ x.role }}{% if x.location %}, {{ x.location }}{% endif %}</p>
         <ul>{% for d in x.details %}<li>{{ d }}</li>{% endfor %}</ul>
       </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    {% for e in education %}
+    <div class="entry">
+      <p class="period">{{ e.period }}</p>
+      <div>
+        <h3>{{ e.school }}</h3>
+        <p class="role">{{ e.degree }}</p>
+        <ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="ledger">
+      {% for group, items in skills.items() %}
+      <div><dt>{{ group }}</dt><dd>{{ items | join(", ") }}</dd></div>
       {% endfor %}
-    </div>
+    </dl>
+  </section>
 
-    <div class="cv-block">
-      <h3>Awards</h3>
-      <ul>{% for a in awards %}<li>{{ a }}</li>{% endfor %}</ul>
-    </div>
-
-    <div class="cv-block">
-      <h3>Interests</h3>
-      <ul>{% for i in interests %}<li>{{ i }}</li>{% endfor %}</ul>
-    </div>
-
+  <section id="awards">
+    <h2>Awards and interests</h2>
+    <dl class="ledger">
+      <div><dt>Awards</dt><dd><ul>{% for a in awards %}<li>{{ a }}</li>{% endfor %}</ul></dd></div>
+      <div><dt>Interests</dt><dd><ul>{% for i in interests %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>
+    </dl>
   </section>
 
 </main>
 
-<footer class="container">
-  <p>&copy; {{ profile.name }}. Built with Python + Jinja2, generated statically for GitHub Pages.</p>
+<footer>
+  <div class="page">
+    <p>&copy; {{ profile.name }}</p>
+    <p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+  </div>
 </footer>
 
 </body>
